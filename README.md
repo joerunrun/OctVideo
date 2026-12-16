@@ -4,7 +4,7 @@ English | [简体中文](README_zh.md)
 
 Rungui Zhou · Chuanzhi Zhou · Yuk-Kit Hou · Peng-Shuai Wang
 
-[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [Demo](docs/media/rgb-analytic.mp4) · [Package](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0) · [Weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400) · [Citation](#citation)
+[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [Demo](docs/media/rgb-analytic.mp4) · [Package](https://github.com/joerunrun/OctVideo/releases/tag/v1.0.0) · [Weights](https://github.com/joerunrun/OctVideo/releases/tag/weights-k400) · [Citation](#citation)
 
 OctVideo partitions a video by local approximation error. Smooth regions share large cells; motion and detail trigger finer cells. Each leaf stores RGB values and space-time gradients, so the video can be reconstructed analytically, without a checkpoint.
 
@@ -14,7 +14,7 @@ OctVideo partitions a video by local approximation error. Smooth regions share l
 
 ## Install OctVideo
 
-Download the `.whl` from the [OctVideo 1.0.0 software release](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0). With Python 3.10–3.12 and a matching PyTorch installation, run the following from the download directory. Building the tree and reconstructing RGB do not require model weights.
+Download the `.whl` from the [OctVideo 1.0.0 software release](https://github.com/joerunrun/OctVideo/releases/tag/v1.0.0). With Python 3.10–3.12 and a matching PyTorch installation, run the following from the download directory. Building the tree and reconstructing RGB do not require model weights.
 
 ```bash
 python -m pip install "./octvideo-1.0.0-py3-none-any.whl[video,vae]"
@@ -27,7 +27,7 @@ Install without extras for the tensor API: `from octvideo import build_rgb, reco
 
 ## Download pretrained weights
 
-For learned inference, download only the model you need from [K400 model weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400): `octvideo-vae-k400.pt` for VAE reconstruction or `octvideo-classifier-k400.pt` for action recognition. The classifier requires the source checkout. See [checkpoint paths](docs/checkpoints.md#model-weights).
+For learned inference, download only the model you need from [K400 model weights](https://github.com/joerunrun/OctVideo/releases/tag/weights-k400): `octvideo-vae-k400.pt` for VAE reconstruction or `octvideo-classifier-k400.pt` for action recognition. The classifier requires the source checkout. See [checkpoint paths](docs/checkpoints.md#model-weights).
 
 ## Two downstream paths
 

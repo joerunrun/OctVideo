@@ -4,7 +4,7 @@ title: "OctVideo"
 type: software
 version: "1.0.0"
 license: MIT
-repository-code: "https://github.com/joerunrun/OctVideo-Review"
+repository-code: "https://github.com/joerunrun/OctVideo"
 authors: &authors
   - family-names: Zhou
     given-names: Rungui

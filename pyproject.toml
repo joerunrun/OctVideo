@@ -19,9 +19,9 @@ video = ["numpy>=1.24,<3", "imageio>=2.34", "imageio-ffmpeg>=0.5", "pillow>=10"]
 vae = ["numpy>=1.24,<3", "imageio>=2.34", "imageio-ffmpeg>=0.5"]
 
 [project.urls]
-Repository = "https://github.com/joerunrun/OctVideo-Review"
+Repository = "https://github.com/joerunrun/OctVideo"
 Paper = "https://arxiv.org/abs/2609.33100"
-Weights = "https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400"
+Weights = "https://github.com/joerunrun/OctVideo/releases/tag/weights-k400"
 
 [project.scripts]
 octvideo-represent = "octvideo.cli_represent:main"

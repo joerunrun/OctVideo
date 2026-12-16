@@ -4,7 +4,7 @@
 
 The [MIT license](../LICENSE) covers the software, not the model weights.
 
-From [K400 model weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400),
+From [K400 model weights](https://github.com/joerunrun/OctVideo/releases/tag/weights-k400),
 download only the model you plan to run. The paths below are relative to your working
 directory (the repository root when following the training or evaluation examples):
 

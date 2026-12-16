@@ -7,7 +7,7 @@ or use a pretrained Conv1D VAE for learned reconstruction.
 ## Install
 
 Use Python 3.10–3.12 and a PyTorch build matching your device. Download the
-[wheel](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0).
+[wheel](https://github.com/joerunrun/OctVideo/releases/tag/v1.0.0).
 Omit the extras for tensor-only use.
 
 ```bash
@@ -30,7 +30,7 @@ reconstructed = reconstruct_rgb(tree)
 
 ## Pretrained VAE
 
-Download the [K400 VAE weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400)
+Download the [K400 VAE weights](https://github.com/joerunrun/OctVideo/releases/tag/weights-k400)
 separately and pass a local path. Installing the package does not download weights.
 The distribution contains the inference code and configuration, not checkpoints,
 training pipelines, classification models, datasets, or demo media.
@@ -39,7 +39,7 @@ training pipelines, classification models, datasets, or demo media.
 octvideo-reconstruct input.mp4 --checkpoint /path/to/octvideo-vae-k400.pt
 ```
 
-See the [paper](https://arxiv.org/abs/2609.33100) and [repository](https://github.com/joerunrun/OctVideo-Review) for K400 training,
+See the [paper](https://arxiv.org/abs/2609.33100) and [repository](https://github.com/joerunrun/OctVideo) for K400 training,
 action recognition, and full-resolution DAVIS examples.
 
 ## License
