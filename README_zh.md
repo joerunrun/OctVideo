@@ -4,7 +4,7 @@
 
 Rungui Zhou · Chuanzhi Zhou · Yuk-Kit Hou · Peng-Shuai Wang
 
-[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [演示](docs/media/rgb-analytic.mp4) · [安装包](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2) · [模型权重](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400) · [引用](#citation)
+[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [演示](docs/media/rgb-analytic.mp4) · [安装包](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0) · [模型权重](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400) · [引用](#citation)
 
 OctVideo 按局部近似误差划分视频：平滑区域共用较大的单元，细节和运动区域细分。每个叶子存储局部 RGB 和时空梯度，不需要训练权重即可解析重建。
 
@@ -14,10 +14,10 @@ OctVideo 按局部近似误差划分视频：平滑区域共用较大的单元�
 
 ## 安装 OctVideo
 
-从 [OctVideo 1.0.0rc2 软件发布页](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2) 下载 `.whl` 文件。使用 Python 3.10–3.12 和与设备匹配的 PyTorch，在下载目录运行以下命令。建树和 RGB 解析重建不需要模型权重。
+从 [OctVideo 1.0.0 软件发布页](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0) 下载 `.whl` 文件。使用 Python 3.10–3.12 和与设备匹配的 PyTorch，在下载目录运行以下命令。建树和 RGB 解析重建不需要模型权重。
 
 ```bash
-python -m pip install "./octvideo-1.0.0rc2-py3-none-any.whl[video,vae]"
+python -m pip install "./octvideo-1.0.0-py3-none-any.whl[video,vae]"
 octvideo-represent input.mp4 --output demo-out
 ```
 

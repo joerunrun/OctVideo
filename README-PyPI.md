@@ -7,11 +7,11 @@ or use a pretrained Conv1D VAE for learned reconstruction.
 ## Install
 
 Use Python 3.10–3.12 and a PyTorch build matching your device. Download the
-[wheel](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2).
+[wheel](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0).
 Omit the extras for tensor-only use.
 
 ```bash
-python -m pip install "./octvideo-1.0.0rc2-py3-none-any.whl[video,vae]"
+python -m pip install "./octvideo-1.0.0-py3-none-any.whl[video,vae]"
 octvideo-represent input.mp4 --output demo-out
 ```
 

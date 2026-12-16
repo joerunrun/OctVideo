@@ -4,7 +4,7 @@ English | [简体中文](README_zh.md)
 
 Rungui Zhou · Chuanzhi Zhou · Yuk-Kit Hou · Peng-Shuai Wang
 
-[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [Demo](docs/media/rgb-analytic.mp4) · [Package](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2) · [Weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400) · [Citation](#citation)
+[arXiv](https://arxiv.org/abs/2609.33100) · [PDF](https://arxiv.org/pdf/2609.33100) · [Demo](docs/media/rgb-analytic.mp4) · [Package](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0) · [Weights](https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400) · [Citation](#citation)
 
 OctVideo partitions a video by local approximation error. Smooth regions share large cells; motion and detail trigger finer cells. Each leaf stores RGB values and space-time gradients, so the video can be reconstructed analytically, without a checkpoint.
 
@@ -14,10 +14,10 @@ OctVideo partitions a video by local approximation error. Smooth regions share l
 
 ## Install OctVideo
 
-Download the `.whl` from the [OctVideo 1.0.0rc2 software release](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2). With Python 3.10–3.12 and a matching PyTorch installation, run the following from the download directory. Building the tree and reconstructing RGB do not require model weights.
+Download the `.whl` from the [OctVideo 1.0.0 software release](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0). With Python 3.10–3.12 and a matching PyTorch installation, run the following from the download directory. Building the tree and reconstructing RGB do not require model weights.
 
 ```bash
-python -m pip install "./octvideo-1.0.0rc2-py3-none-any.whl[video,vae]"
+python -m pip install "./octvideo-1.0.0-py3-none-any.whl[video,vae]"
 octvideo-represent input.mp4 --output demo-out
 ```
 
