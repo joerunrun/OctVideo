@@ -1,0 +1,5 @@
+include configs/vae/k400.json
+include README_zh.md
+prune checkpoints
+prune docs/media
+prune examples/feature_octree/media

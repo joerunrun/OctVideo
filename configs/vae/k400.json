@@ -1,0 +1,176 @@
+{
+    "dataset": {
+        "name": "octvideo.datasets.mmaction2_kinetics400.Kinetics400TorchDataset",
+        "args": {
+            "split": "train",
+            "thw": [32, 256, 256],
+            "reduce_mode": "mean",
+            "frame_interval": 1,
+            "train_num_clips": 1,
+            "val_num_clips": 1,
+            "test_num_clips": 1,
+            "mp4_decode_only": true
+        }
+    },
+    "val_dataset": {
+        "name": "octvideo.datasets.mmaction2_kinetics400.Kinetics400TorchDataset",
+        "args": {
+            "split": "val",
+            "thw": [32, 256, 256],
+            "reduce_mode": "mean",
+            "frame_interval": 1,
+            "train_num_clips": 1,
+            "val_num_clips": 1,
+            "test_num_clips": 1,
+            "mp4_decode_only": true
+        }
+    },
+    "models": {
+        "model": {
+            "name": "VAE.model.OctVideoVAE",
+            "args": {
+                "encoder_type": "conv1d",
+                "output_thw": [32, 256, 256],
+                "latent_compression_thw": [4, 8, 8],
+                "sparse_patch_size": [2, 4, 4],
+                "sparse_depth": 6,
+                "token_dim": 384,
+                "conv1d_dim": 512,
+                "conv1d_depth": 8,
+                "conv1d_kernel_size": 7,
+                "conv1d_mlp_ratio": 4.0,
+                "conv1d_dilations": [1, 2, 4, 1, 2, 4,1,1],
+                "resample_mode": "copy_pool",
+                "latent_grid_depth": 1,
+                "latent_grid_kernel_size": 3,
+                "latent_grid_mlp_ratio": 1.0,
+                "dense_token_encoder": {
+                    "enabled": true,
+                    "patch_size": [
+                        2,
+                        4,
+                        4
+                    ],
+                    "sparse_depth": 6,
+                    "hidden_channels": 24,
+                    "num_layers": 2,
+                    "stem_mode": "conv",
+                    "conv_mode": "separable",
+                    "pool_stats": [
+                        "mean",
+                        "max"
+                    ],
+                    "residual_scale_init": 1.0,
+                    "start_epoch": 5
+                },
+                "dense_latent_residual": {
+                    "enabled": true,
+                    "hidden_channels": 32,
+                    "depth": 1,
+                    "kernel_size": 3,
+                    "residual_scale_init": 1.0,
+                    "start_epoch": 10
+                },
+                "parallel_dense_latent_residual": true,
+                "dim": 128,
+                "latent_channels": 16,
+                "relative_position_hidden_dim": 64,
+                "sparse_decoder": {
+                    "dim": 384,
+                    "mlp_ratio": 2.0,
+                    "rounds_per_stage": 3,
+                    "stage488_type": "conv",
+                    "stage488_conv_mode": "full3d",
+                    "stage244_type": "conv1d",
+                    "stage244_conv1d_depth": 2,
+                    "stage244_conv1d_kernel_size": 7,
+                    "stage244_conv1d_mlp_ratio": 2.0,
+                    "stage244_conv1d_dilations": [1, 2],
+                    "canvas_channels": 24,
+                    "head_channels": 32,
+                    "split_threshold": 0.5,
+                    "split_loss_weight": 0.05,
+                    "split_pos_weight_max": 64.0,
+                    "teacher_force_split_train": true
+                },
+                "dtype": "fp32"
+            }
+        }
+    },
+    "trainer": {
+        "name": "VAE.trainer.OctVideoVAETrainer",
+        "args": {
+            "max_epochs": 50,
+            "batch_size_per_gpu": 1,
+            "sparse_patch_size": [2, 4, 4],
+            "sparse_depth": 6,
+            "sparse_full_depth": 3,
+            "sparse_error_threshold": [0.7, 0.8, 1.0],
+            "sparse_error_norm": "max",
+            "sparse_feature_mode": "rgb_grad12",
+            "sparse_build_mode": "top_down",
+            "sparse_build_variant": "morton_static",
+            "sparse_token_order": "morton",
+            "sparse_build_dtype": "fp16",
+            "sparse_profile_interval": 0,
+            "recon_loss_type": "l1",
+            "lpips_loss_weight": 0.5,
+            "lpips_num_frames": 16,
+            "lpips_eval_batch_size": 8,
+            "lpips_net": "alex",
+            "max_kl_weight": 1e-06,
+            "kl_warmup_steps": 10000,
+            "cls_loss_weight": 0.0,
+            "memory_profile_initial_steps": 3,
+            "memory_profile_sync_cuda": true,
+            "optimizer": {
+                "name": "octvideo.optimizers.muon.MuonAdamW",
+                "args": {
+                    "lr": 0.0006,
+                    "momentum": 0.95,
+                    "weight_decay": 0.05,
+                    "ns_steps": 5,
+                    "nesterov": true,
+                    "adamw_betas": [0.9, 0.999],
+                    "adamw_eps": 1e-08,
+                    "adamw_foreach": true
+                },
+                "paramwise": {
+                    "constructor": "octvideo.optimizers.muon.LargeMatrixMuonParamwiseConstructor",
+                    "cfg": {
+                        "min_muon_params": 4096,
+                        "exclude": ["bias", "norm", "bn", "ln", "gamma", "rope", "head", "pos_embed", "depth_embed", "mu_proj", "logvar_proj"]
+                    }
+                }
+            },
+            "lr_scheduler": {
+                "name": "SequentialLR",
+                "args": {
+                    "schedulers": [
+                        {"name": "LinearLR", "args": {"start_factor": 0.1, "total_iters_epochs": 2.0}},
+                        {"name": "CosineAnnealingLR", "args": {"T_max_epochs": 48.0, "eta_min": 1e-06}}
+                    ],
+                    "milestones_epochs": [2.0]
+                }
+            },
+            "lr_scheduler_step_on": "step",
+            "mix_precision_mode": "amp",
+            "mix_precision_dtype": "bf16",
+            "ddp_find_unused_parameters": false,
+            "dense_preprocess_on_gpu": true,
+            "prefetch_data": false,
+            "gradient_accumulation_steps": 8,
+            "i_print": 20,
+            "i_log": 20,
+            "i_eval": 5000,
+            "i_save": 10000,
+            "i_sample": 100000,
+            "dataloader_num_workers": 2,
+            "val_dataloader_num_workers": 2,
+            "log_grad_norm": true,
+            "log_detail": "core",
+            "ema_rate": 0.999
+        }
+    },
+    "auto_retry": 0
+}

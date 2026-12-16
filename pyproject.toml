@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octvideo"
+version = "1.0.0rc1"
+description = "Adaptive RGB octrees, analytic video reconstruction, and pretrained VAE inference"
+readme = "README-PyPI.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "torch>=2.2,<3",
+]
+
+[project.optional-dependencies]
+video = ["numpy>=1.24,<3", "imageio>=2.34", "imageio-ffmpeg>=0.5", "pillow>=10"]
+vae = ["numpy>=1.24,<3", "imageio>=2.34", "imageio-ffmpeg>=0.5"]
+
+[project.urls]
+Repository = "https://github.com/joerunrun/OctVideo-Review"
+Paper = "https://arxiv.org/abs/2609.33100"
+Weights = "https://github.com/joerunrun/OctVideo-Review/releases/tag/weights-k400"
+
+[project.scripts]
+octvideo-represent = "octvideo.cli_represent:main"
+octvideo-reconstruct = "octvideo.cli_reconstruct:main"

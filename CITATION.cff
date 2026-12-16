@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use OctVideo in your research, please cite the paper below."
+title: "OctVideo"
+type: software
+repository-code: "https://github.com/joerunrun/OctVideo-Review"
+authors: &authors
+  - family-names: Zhou
+    given-names: Rungui
+  - family-names: Zhou
+    given-names: Chuanzhi
+  - family-names: Hou
+    given-names: Yuk-Kit
+  - family-names: Wang
+    given-names: Peng-Shuai
+preferred-citation:
+  type: article
+  title: "Octree-based Video Representation"
+  authors: *authors
+  year: 2026
+  journal: arXiv
+  doi: "10.48550/arXiv.2609.33100"
+  url: "https://arxiv.org/abs/2609.33100"
