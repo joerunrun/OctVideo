@@ -7,11 +7,11 @@ or use a pretrained Conv1D VAE for learned reconstruction.
 ## Install
 
 Use Python 3.10–3.12 and a PyTorch build matching your device. Download the
-[wheel](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.1).
+[wheel](https://github.com/joerunrun/OctVideo-Review/releases/tag/v1.0.0-rc.2).
 Omit the extras for tensor-only use.
 
 ```bash
-python -m pip install "./octvideo-1.0.0rc1-py3-none-any.whl[video,vae]"
+python -m pip install "./octvideo-1.0.0rc2-py3-none-any.whl[video,vae]"
 octvideo-represent input.mp4 --output demo-out
 ```
 
@@ -41,3 +41,7 @@ octvideo-reconstruct input.mp4 --checkpoint /path/to/octvideo-vae-k400.pt
 
 See the [paper](https://arxiv.org/abs/2609.33100) and [repository](https://github.com/joerunrun/OctVideo-Review) for K400 training,
 action recognition, and full-resolution DAVIS examples.
+
+## License
+
+MIT for the OctVideo software. Model weights are separate and not covered by this license.
